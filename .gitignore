@@ -2,3 +2,6 @@ dist/
 src/test/
 publish.js
 dont_read.txt
+src/main.ts
+src/levels/
+src/actors/
