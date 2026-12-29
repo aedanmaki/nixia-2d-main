@@ -22,10 +22,12 @@ export class PhysicsComponent extends Component {
     private readonly offsetX: number;
     private readonly offsetY: number;
     private isAdded = false;
+    private options: PhysicsComponentOptions;
 
     constructor(owner: Actor, engine: Matter.Engine, options: PhysicsComponentOptions = {}) {
         super(owner);
         this.engine = engine;
+        this.options = options;
 
         const width = options.width ?? owner.transform.scale.x;
         const height = options.height ?? owner.transform.scale.y;
@@ -67,10 +69,18 @@ export class PhysicsComponent extends Component {
         super.tick(dt);
         if (!this.isAdded) return;
 
-        this.owner.transform.position.x = this.body.position.x - this.offsetX;
-        this.owner.transform.position.y = this.body.position.y - this.offsetY;
-        const degrees = this.body.angle * 180 / Math.PI;
-        this.owner.transform.rotation.deg = ((degrees + 180) % 360 + 360) % 360 - 180;
+        if (!this.options.body?.isStatic) {
+            this.owner.transform.position.x = this.body.position.x - this.offsetX;
+            this.owner.transform.position.y = this.body.position.y - this.offsetY;
+            const degrees = this.body.angle * 180 / Math.PI;
+            this.owner.transform.rotation.deg = ((degrees + 180) % 360 + 360) % 360 - 180;
+        } else {
+            Matter.Body.setPosition(this.body, {
+                x: this.owner.transform.position.x + this.offsetX,
+                y: this.owner.transform.position.y + this.offsetY
+            });
+            Matter.Body.setAngle(this.body, this.owner.transform.rotation.deg * Math.PI / 180);
+        }
     }
 
     public dispose(): void {

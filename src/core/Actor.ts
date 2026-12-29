@@ -35,7 +35,7 @@ export class Actor extends Base implements ITickable, IAwakable {
     /**
      * Level parent.
      */
-    public level: Level|undefined = undefined;
+    public level: Level;
 
     /**
      * Creates a new Actor.
