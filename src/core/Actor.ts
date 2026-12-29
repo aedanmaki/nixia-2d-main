@@ -6,6 +6,7 @@ import { Transform } from "./Transform";
 import { Vector2 } from "./Vector2";
 import { Rotator } from "./Rotator";
 import { Component } from "./Component";
+import { Level } from "./Level";
 
 /**
  * Represents an Actor.
@@ -32,11 +33,17 @@ export class Actor extends Base implements ITickable, IAwakable {
     public parent: Actor|undefined = undefined;
 
     /**
+     * Level parent.
+     */
+    public level: Level|undefined = undefined;
+
+    /**
      * Creates a new Actor.
      */
-    constructor() {
+    constructor(level: Level) {
         super();
 
+        this.level = level;
         this.transform = new Transform(
             new Vector2(0, 0),
             new Rotator(0),
@@ -108,6 +115,7 @@ export class Actor extends Base implements ITickable, IAwakable {
         if (this.children.includes(child)) return;
         this.children.push(child);
         child.parent = this;
+        child.level = this.level;
     }
 
     /**
